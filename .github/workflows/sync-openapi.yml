@@ -1,0 +1,35 @@
+name: Sync OpenAPI
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: python scripts/sync_openapi.py
+      - run: pytest -v
+      - name: Open PR if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -B chore/sync-openapi
+            git add openapi/openapi.json src/scrapecreators/_generated.py
+            git commit -m "chore: sync OpenAPI specification"
+            git push -f origin chore/sync-openapi
+            gh pr create --fill --head chore/sync-openapi || true
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
