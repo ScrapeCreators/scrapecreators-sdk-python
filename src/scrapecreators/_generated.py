@@ -942,7 +942,11 @@ class _SyncGeneratedMixin:
         self,
         *,
         query: Any = None,
+        language: Any = None,
+        region: Any = None,
         date_posted: Any = None,
+        start_date: Any = None,
+        end_date: Any = None,
         page: Any = None,
         timeout: float | None = ...,
         headers: Mapping[str, str] | None = None,
@@ -952,7 +956,11 @@ class _SyncGeneratedMixin:
         _path = '/v2/instagram/reels/search'
         _params: dict[str, Any] = {}
         if query is not None: _params['query'] = query
+        if language is not None: _params['language'] = language
+        if region is not None: _params['region'] = region
         if date_posted is not None: _params['date_posted'] = date_posted
+        if start_date is not None: _params['start_date'] = start_date
+        if end_date is not None: _params['end_date'] = end_date
         if page is not None: _params['page'] = page
         if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
         return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
@@ -4836,7 +4844,11 @@ class _AsyncGeneratedMixin:
         self,
         *,
         query: Any = None,
+        language: Any = None,
+        region: Any = None,
         date_posted: Any = None,
+        start_date: Any = None,
+        end_date: Any = None,
         page: Any = None,
         timeout: float | None = ...,
         headers: Mapping[str, str] | None = None,
@@ -4846,7 +4858,11 @@ class _AsyncGeneratedMixin:
         _path = '/v2/instagram/reels/search'
         _params: dict[str, Any] = {}
         if query is not None: _params['query'] = query
+        if language is not None: _params['language'] = language
+        if region is not None: _params['region'] = region
         if date_posted is not None: _params['date_posted'] = date_posted
+        if start_date is not None: _params['start_date'] = start_date
+        if end_date is not None: _params['end_date'] = end_date
         if page is not None: _params['page'] = page
         if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
         return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
