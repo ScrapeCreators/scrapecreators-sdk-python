@@ -86,6 +86,7 @@ OPERATIONS: tuple[tuple[str, str, str], ...] = (
     ('get_v1_linkedin_post_transcript', 'GET', '/v1/linkedin/post/transcript'),
     ('get_v1_facebook_profile', 'GET', '/v1/facebook/profile'),
     ('get_v1_facebook_profile_reels', 'GET', '/v1/facebook/profile/reels'),
+    ('get_v1_facebook_profile_videos', 'GET', '/v1/facebook/profile/videos'),
     ('get_v1_facebook_search_videos', 'GET', '/v1/facebook/search/videos'),
     ('get_v1_facebook_profile_photos', 'GET', '/v1/facebook/profile/photos'),
     ('get_v1_facebook_profile_posts', 'GET', '/v1/facebook/profile/posts'),
@@ -185,6 +186,10 @@ OPERATIONS: tuple[tuple[str, str, str], ...] = (
     ('get_v1_kwai_profile', 'GET', '/v1/kwai/profile'),
     ('get_v1_kwai_user_posts', 'GET', '/v1/kwai/user/posts'),
     ('get_v1_kwai_post', 'GET', '/v1/kwai/post'),
+    ('get_v1_flickr_search', 'GET', '/v1/flickr/search'),
+    ('get_v1_flickr_post', 'GET', '/v1/flickr/post'),
+    ('get_v1_flickr_profile', 'GET', '/v1/flickr/profile'),
+    ('get_v1_flickr_user_posts', 'GET', '/v1/flickr/user/posts'),
     ('get_v1_kick_channel_follower_count', 'GET', '/v1/kick/channel/follower-count'),
     ('get_v1_kick_livestream', 'GET', '/v1/kick/livestream'),
     ('get_v1_kick_video', 'GET', '/v1/kick/video'),
@@ -906,6 +911,8 @@ class _SyncGeneratedMixin:
         self,
         *,
         hashtag: Any = None,
+        language: Any = None,
+        region: Any = None,
         date_posted: Any = None,
         media_type: Any = None,
         cursor: Any = None,
@@ -917,6 +924,8 @@ class _SyncGeneratedMixin:
         _path = '/v1/instagram/search/hashtag'
         _params: dict[str, Any] = {}
         if hashtag is not None: _params['hashtag'] = hashtag
+        if language is not None: _params['language'] = language
+        if region is not None: _params['region'] = region
         if date_posted is not None: _params['date_posted'] = date_posted
         if media_type is not None: _params['media_type'] = media_type
         if cursor is not None: _params['cursor'] = cursor
@@ -942,7 +951,11 @@ class _SyncGeneratedMixin:
         self,
         *,
         query: Any = None,
+        language: Any = None,
+        region: Any = None,
         date_posted: Any = None,
+        start_date: Any = None,
+        end_date: Any = None,
         page: Any = None,
         timeout: float | None = ...,
         headers: Mapping[str, str] | None = None,
@@ -952,7 +965,11 @@ class _SyncGeneratedMixin:
         _path = '/v2/instagram/reels/search'
         _params: dict[str, Any] = {}
         if query is not None: _params['query'] = query
+        if language is not None: _params['language'] = language
+        if region is not None: _params['region'] = region
         if date_posted is not None: _params['date_posted'] = date_posted
+        if start_date is not None: _params['start_date'] = start_date
+        if end_date is not None: _params['end_date'] = end_date
         if page is not None: _params['page'] = page
         if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
         return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
@@ -1680,6 +1697,23 @@ class _SyncGeneratedMixin:
         _params: dict[str, Any] = {}
         if url is not None: _params['url'] = url
         if next_page_id is not None: _params['next_page_id'] = next_page_id
+        if cursor is not None: _params['cursor'] = cursor
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    def get_v1_facebook_profile_videos(
+        self,
+        *,
+        url: Any = None,
+        cursor: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/facebook/profile/videos - Profile Videos"""
+        _path = '/v1/facebook/profile/videos'
+        _params: dict[str, Any] = {}
+        if url is not None: _params['url'] = url
         if cursor is not None: _params['cursor'] = cursor
         if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
         return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
@@ -3604,6 +3638,70 @@ class _SyncGeneratedMixin:
         if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
         return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
 
+    def get_v1_flickr_search(
+        self,
+        *,
+        query: Any = None,
+        cursor: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/flickr/search - Search"""
+        _path = '/v1/flickr/search'
+        _params: dict[str, Any] = {}
+        if query is not None: _params['query'] = query
+        if cursor is not None: _params['cursor'] = cursor
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    def get_v1_flickr_post(
+        self,
+        *,
+        url: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/flickr/post - Post"""
+        _path = '/v1/flickr/post'
+        _params: dict[str, Any] = {}
+        if url is not None: _params['url'] = url
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    def get_v1_flickr_profile(
+        self,
+        *,
+        url: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/flickr/profile - Profile"""
+        _path = '/v1/flickr/profile'
+        _params: dict[str, Any] = {}
+        if url is not None: _params['url'] = url
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    def get_v1_flickr_user_posts(
+        self,
+        *,
+        url: Any = None,
+        cursor: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/flickr/user/posts - User Posts"""
+        _path = '/v1/flickr/user/posts'
+        _params: dict[str, Any] = {}
+        if url is not None: _params['url'] = url
+        if cursor is not None: _params['cursor'] = cursor
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
     def get_v1_kick_channel_follower_count(
         self,
         *,
@@ -4800,6 +4898,8 @@ class _AsyncGeneratedMixin:
         self,
         *,
         hashtag: Any = None,
+        language: Any = None,
+        region: Any = None,
         date_posted: Any = None,
         media_type: Any = None,
         cursor: Any = None,
@@ -4811,6 +4911,8 @@ class _AsyncGeneratedMixin:
         _path = '/v1/instagram/search/hashtag'
         _params: dict[str, Any] = {}
         if hashtag is not None: _params['hashtag'] = hashtag
+        if language is not None: _params['language'] = language
+        if region is not None: _params['region'] = region
         if date_posted is not None: _params['date_posted'] = date_posted
         if media_type is not None: _params['media_type'] = media_type
         if cursor is not None: _params['cursor'] = cursor
@@ -4836,7 +4938,11 @@ class _AsyncGeneratedMixin:
         self,
         *,
         query: Any = None,
+        language: Any = None,
+        region: Any = None,
         date_posted: Any = None,
+        start_date: Any = None,
+        end_date: Any = None,
         page: Any = None,
         timeout: float | None = ...,
         headers: Mapping[str, str] | None = None,
@@ -4846,7 +4952,11 @@ class _AsyncGeneratedMixin:
         _path = '/v2/instagram/reels/search'
         _params: dict[str, Any] = {}
         if query is not None: _params['query'] = query
+        if language is not None: _params['language'] = language
+        if region is not None: _params['region'] = region
         if date_posted is not None: _params['date_posted'] = date_posted
+        if start_date is not None: _params['start_date'] = start_date
+        if end_date is not None: _params['end_date'] = end_date
         if page is not None: _params['page'] = page
         if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
         return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
@@ -5574,6 +5684,23 @@ class _AsyncGeneratedMixin:
         _params: dict[str, Any] = {}
         if url is not None: _params['url'] = url
         if next_page_id is not None: _params['next_page_id'] = next_page_id
+        if cursor is not None: _params['cursor'] = cursor
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    async def get_v1_facebook_profile_videos(
+        self,
+        *,
+        url: Any = None,
+        cursor: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/facebook/profile/videos - Profile Videos"""
+        _path = '/v1/facebook/profile/videos'
+        _params: dict[str, Any] = {}
+        if url is not None: _params['url'] = url
         if cursor is not None: _params['cursor'] = cursor
         if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
         return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
@@ -7495,6 +7622,70 @@ class _AsyncGeneratedMixin:
         _path = '/v1/kwai/post'
         _params: dict[str, Any] = {}
         if url is not None: _params['url'] = url
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    async def get_v1_flickr_search(
+        self,
+        *,
+        query: Any = None,
+        cursor: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/flickr/search - Search"""
+        _path = '/v1/flickr/search'
+        _params: dict[str, Any] = {}
+        if query is not None: _params['query'] = query
+        if cursor is not None: _params['cursor'] = cursor
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    async def get_v1_flickr_post(
+        self,
+        *,
+        url: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/flickr/post - Post"""
+        _path = '/v1/flickr/post'
+        _params: dict[str, Any] = {}
+        if url is not None: _params['url'] = url
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    async def get_v1_flickr_profile(
+        self,
+        *,
+        url: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/flickr/profile - Profile"""
+        _path = '/v1/flickr/profile'
+        _params: dict[str, Any] = {}
+        if url is not None: _params['url'] = url
+        if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
+        return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
+
+    async def get_v1_flickr_user_posts(
+        self,
+        *,
+        url: Any = None,
+        cursor: Any = None,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = None,
+        **extra_params: Any,
+    ) -> Any:
+        """GET /v1/flickr/user/posts - User Posts"""
+        _path = '/v1/flickr/user/posts'
+        _params: dict[str, Any] = {}
+        if url is not None: _params['url'] = url
+        if cursor is not None: _params['cursor'] = cursor
         if extra_params: _params.update({k: v for k, v in extra_params.items() if v is not None})
         return await self.request('GET', _path, params=_params or None, timeout=timeout, headers=headers)
 
